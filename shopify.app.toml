@@ -15,7 +15,7 @@ embedded = true
 # write_discounts：自动折扣（阶梯价 / 批发价 / Mix & Match，§2.2）—— Function 改结算价，必须真实生效
 # write_cart_transforms：Cart Transform（行内改价 / 组合行，§2.2）
 # 零 PCD：不申请任何 customers 写权限；门控只读 Liquid 侧的 customer.tags（§2.4）
-scopes = "read_products,write_products,write_discounts,write_cart_transforms,offline_access"
+scopes = "read_products,write_products,write_discounts,write_cart_transforms"
 
 [webhooks]
 api_version = "2026-10"
@@ -49,6 +49,10 @@ redirect_urls = [ "https://tablely.zhenjunit.com/auth/callback" ]
 url = "https://tablely.zhenjunit.com/proxy"
 subpath = "tablely"
 prefix = "apps"
+
+[network_access]
+# Theme App Extension (批发订购表 + 阶梯价) 在店面加载时调用的 API 域名
+allowed_sources = ["https://tablely.zhenjunit.com", "https://*.zhenjunit.com"]
 
 [build]
 automatically_update_urls_on_dev = true
